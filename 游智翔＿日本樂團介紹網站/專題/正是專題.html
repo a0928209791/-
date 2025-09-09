@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バンド紹介</title>
+    <!-- 內嵌 Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        /* General body styles */
+        body {
+            background-color: black;
+            color: #fff;
+            position: relative;
+            zoom:  1.25;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Add smooth scroll for the whole page */
+        }
+
+        /* Navbar styles */
+        .navbar {
+            background-color: #212529 ;
+        }
+
+        .navbar-brand, .nav-link {
+            color: rgba(255, 255, 255, 0.8) ;
+        }
+
+        .navbar-brand:hover, .nav-link:hover {
+            color: rgba(255, 255, 255, 1);
+        }
+
+        /* Carousel styles */
+        .carousel-item img {
+            width: 100%;
+            height: 500px; 
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%); /* Fading background */
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 4rem 2rem 1.5rem; /* Adjust padding for better text placement */
+            border-radius: 0;
+        }
+
+        /* Swiper styles */
+        .swiper {
+          width: 100%;
+          padding-top: 50px;
+          padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+          background-position: center;
+          background-size: cover;
+          width: 300px;
+          height: 300px;
+        }
+
+        .swiper-slide img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          cursor: pointer; 
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .swiper-slide img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 138, 0, 0.3);
+        }
+
+        /* Back to top button styles */
+        #toTopBtn {
+            display: none; 
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.5);
+            color: black;
+            cursor: pointer;
+            padding: 0;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            transition: background-color 0.3s, opacity 0.3s;
+        }
+
+        #toTopBtn:hover {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Custom button style */
+        .btn-more-details {
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 10px; 
+            text-decoration: none; /* Remove underline from link */
+        }
+
+        .btn-more-details:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #e52e71, #ff8a00);
+            color: white;
+        }
+
+        /* Modal custom styles */
+        .modal-content {
+            border: 1px solid #444;
+        }
+        #modalTrackList li {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            font-size: 0.9rem;
+        }
+        #modalTrackList li:last-child {
+            border-bottom: none;
+        }
+
+        /* Latest News Styles */
+        .news-list {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1rem;
+            background-color: #1a1a1a;
+        }
+        .news-item {
+            padding: 1.25rem 0.5rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-date {
+            background-color: #ff8a00;
+            color: black;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap; /* Prevent date from wrapping */
+        }
+        .news-text {
+            margin: 0;
+            color: #ddd;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer styles */
+        .footer {
+            background-color: #212529;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        .footer .footer-link {
+            color: rgba(255,255,255,.5);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .footer .footer-link:hover {
+            color: #fff;
+        }
+        .footer h5 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+    </style>
+</head>
+<body >
+ 
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark bg-dark fixed-top ">
+        <div class="container-fluid ">
+            <a class="navbar-brand me-4" href="#">バンド紹介</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">首頁</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">樂團介紹</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/專題/ヨルシカ.html" class="dropdown-item">ヨルシカ</a></li>
+                            <li><a href="/專題/マルシィ.html" class="dropdown-item">マルシィ</a></li>
+                            <li><a href="/專題/髭男.html" class="dropdown-item">髭男</a></li>
+                            <li><a href="/專題/YOASOBI.html" class="dropdown-item">YOASOBI</a></li>
+                            <li><a href="/專題/RADWIMPS.html" class="dropdown-item">RADWIMPS</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">作品集</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bootstrap Carousel -->
+    <div id="carouselExampleCaptions" class="carousel slide container-fluid" style="max-width: 1000px; margin: 2rem auto;" data-bs-interval="3000" data-aos="fade-up">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        </div>
+        <br><br>
+        <div class="text-center my-5"><h4>樂團簡介</h4></div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="/img/髭男.jpeg" class="d-block w-100" alt="Official 髭男dism"  onerror="this.onerror=null;this.src='https://placehold.co/1000x500/333/FFF?text=Image+Not+Found';">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Official 髭男dism</h5>
+                    <p>Official髭男dism，簡稱「髭男」，是日本知名的流行樂團...</p>
+                   <a href="/專題/髭男.html" class="btn-more-details" role="button">點我看更多</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="/img/マルシィ.jpeg" class="d-block w-100" alt="マルシィ"  onerror="this.onerror=null;this.src='https://placehold.co/1000x500/444/FFF?text=Image+Not+Found';">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>マルシィ</h5>
+                    <p>マルシィ（Marcy）是來自日本福岡的四人樂團...</p>
+                    <a href="/專題/マルシィ.html" class="btn-more-details" role="button">點我看更多</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="/img/ヨルシカ.jpeg" class="d-block w-100" alt="ヨルシカ"  onerror="this.onerror=null;this.src='https://placehold.co/1000x500/555/FFF?text=Image+Not+Found';">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>ヨルシカ</h5>
+                    <p>ヨルシカ（Yorushika）是由 作曲家 n-buna 與 主唱 suis 組成的組合...</p>
+                    <a href="/專題/ヨルシカ.html" class="btn-more-details" role="button">點我看更多</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="/img/舞台 もしも命が描けたら - トライストーン・エンタテイメント.jpeg" class="d-block w-100" alt="YOASOBI"  onerror="this.onerror=null;this.src='https://placehold.co/1000x500/666/FFF?text=Image+Not+Found';">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>YOASOBI</h5>
+                    <p>YOASOBI 是由 作曲家 Ayase 與 主唱 ikura 組成的音樂組合...</p>
+                    <a href="/專題/YOASOBI.html" class="btn-more-details" role="button">點我看更多</a>
+                </div>
+            </div>
+            <!-- ==== 修正後的 RADWIMPS 項目 ==== -->
+            <div class="carousel-item">
+                <img src="/img/RADWIMPS.jpeg" class="d-block w-100" alt="RADWIMPS"  onerror="this.onerror=null;this.src='https://placehold.co/1000x500/777/FFF?text=Image+Not+Found';">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>RADWIMPS</h5>
+                    <p>RADWIMPS (ラッドウインプス) 是於 2001 年組成的日本搖滾樂團...</p>
+                    <a href="/專題/RADWIMPS.html" class="btn-more-details" role="button">點我看更多</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Swiper Album List -->
+    <div class="container" data-aos="fade-up">
+        <div class="text-center my-5"><h2>專輯列表</h2></div>
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+              <!-- 內容將由 JavaScript 動態生成 -->
+            </div>
+            <div class="swiper-pagination"></div>
+      </div>
+    </div>
+
+    <!-- Latest News Section -->
+    <div class="container my-5" data-aos="fade-up">
+        <div class="text-center my-5"><h2>最新資訊</h2></div>
+        <div class="news-list">
+            <div class="news-item">
+                <span class="news-date">2025-08-22</span>
+                <p class="news-text">YOASOBI 宣布亞洲巡迴演唱會「POKEMON SV」，台北站預計明年三月登場！門票詳情即將公佈。</p>
+            </div>
+            <div class="news-item">
+                <span class="news-date">2025-07-30</span>
+                <p class="news-text">Official髭男dism 發行最新專輯《Rejoice》，並同步釋出主打歌 MV，迅速登上各大音樂排行榜冠軍。</p>
+            </div>
+            <div class="news-item">
+                 <span class="news-date">2025-06-15</span>
+                <p class="news-text">マルシィ (MARCY) 釋出全新數位單曲《CANDLE》，一首描繪夏日戀情的動人歌曲。</p>
+            </div>
+             <div class="news-item">
+                 <span class="news-date">2025-05-20</span>
+                <p class="news-text">ヨルシカ (Yorushika) 宣布將於今年冬季舉辦線上音樂會「月光」，更多細節將於官方網站公布。</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer" data-aos="fade-up">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h5>關於本站</h5>
+                    <p class="small text-white-50">這是一個介紹日本樂團的粉絲專頁，旨在分享好音樂，所有資訊僅供參考。</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>快速連結</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">首頁</a></li>
+                        <li><a href="#" class="footer-link">樂團介紹</a></li>
+                        <li><a href="#" class="footer-link">作品集</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>聯絡資訊</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="mailto:info@bandpage.com" class="footer-link">info@bandpage.com</a></li>
+                        <li><a href="#" class="footer-link">Twitter</a></li>
+                        <li><a href="#" class="footer-link">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-3" style="border-top: 1px solid #495057;">
+                <span class="text-white-50">© 2024 バンド紹介 | All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Album Detail Modal -->
+    <div class="modal fade" id="albumDetailModal" tabindex="-1" aria-labelledby="albumDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="albumDetailModalLabel">專輯詳情</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 mb-3 mb-md-0">
+                            <img id="modalAlbumCover" src="https://placehold.co/500x500/333/FFF?text=封面" class="img-fluid rounded shadow-lg" alt="專輯封面">
+                        </div>
+                        <div class="col-md-7">
+                            <h3 id="modalAlbumTitle">專輯名稱</h3>
+                            <p class="text-white-50 mb-1">演出者: <span id="modalAlbumArtist">樂團名稱</span></p>
+                            <p class="text-white-50">發行日期: <span id="modalAlbumDate">YYYY-MM-DD</span></p>
+                            <hr class="border-secondary">
+                            <h6>曲目列表</h6>
+                            <ol id="modalTrackList" class="list-unstyled">
+                                <!-- Track list will be populated by JS -->
+                            </ol>
+                            <a id="modalAlbumLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success mt-3 d-inline-flex align-items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-spotify" viewBox="0 0 16 16">
+                                  <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.498.498 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .138.788m.973-2.43a.625.625 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.965m.817-2.559a.75.75 0 0 1-1.026.284c-2.44-1.488-6.41-1.926-8.934-1.064a.75.75 0 0 1-.448-1.408c3.028-.962 7.422-.442 10.222 1.258a.75.75 0 0 1 .184 1.034"/>
+                                </svg>
+                                在 Spotify 上聆聽
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to top button -->
+    <button id="toTopBtn" title="回到最上面">▲</button>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+ 
+    <script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+    });
+
+    // 1. 建立一個包含完整專輯資訊的資料庫
+    const allAlbumsData = [
+        { id: 1, title: 'Traveler', artist: 'Official髭男dism', releaseDate: '2019-10-09', coverUrl: '專輯圖片/Traveler.jpg', tracklist: ['イエスタデイ (Yesterday)', '宿命 (Shukumei)', 'Pretender', 'Rowan', 'ビンテージ (Vintage)', '最後の恋煩い (Saigo no Koiwazurai)'], spotifyUrl: 'https://open.spotify.com/album/27xCJZ11HdYHgwqTo8ldWE' },
+        { id: 2, title: 'Memory', artist: 'マルシィ', releaseDate: '2023-01-18', coverUrl: '專輯圖片/Memory.jpeg', tracklist: ['プラネタリウム', 'ワスレナグサ', '最低最悪', '白雪'], spotifyUrl: 'https://open.spotify.com/album/1lemAJOLEhD9JWaWbQnUAf' },
+        { id: 3, title: 'だから僕は音楽を辞めた', artist: 'ヨルシカ', releaseDate: '2019-04-10', coverUrl: '專輯圖片/だから僕は音楽を辞めた.jpg', tracklist: ['8/31', '藍二乗 (Ai Nijou)', '八月、某、月明かり (Hachigatsu, Bou, Tsukiakari)', '詩書きとコーヒー (Shi-kaki to Coffee)', 'だから僕は音楽を辞めた (Dakara Boku wa Ongaku o Yameta)'], spotifyUrl: 'https://open.spotify.com/album/4b9nOSXSf1LROzgfYFxdxI' },
+        { id: 4, title: 'THE BOOK', artist: 'YOASOBI', releaseDate: '2021-01-06', coverUrl: '專輯圖片/the book 1.jpeg', tracklist: ['夜に駆ける (Yoru ni Kakeru)', 'あの夢をなぞって (Ano Yume o Nazotte)', 'ハルジオン (Harujion)', 'たぶん (Tabun)', '群青 (Gunjou)'], spotifyUrl: 'https://open.spotify.com/album/1xhO0GSoezdPJcSuNe1ySv' },
+        { id: 5, title: 'Editorial', artist: 'Official髭男dism', releaseDate: '2021-08-18', coverUrl: '專輯圖片/ Editorial.jpeg', tracklist: ['I LOVE...', 'HELLO', 'Cry Baby', 'アポトーシス (Apoptosis)', 'Universe'], spotifyUrl: 'https://open.spotify.com/album/22nXr9DqkTAp1Y0GT1ialu' },
+        { id: 6, title: 'エルマ', artist: 'ヨルシカ', releaseDate: '2020-03-04', coverUrl: '專輯圖片/エルマ.jpeg', tracklist: ['車窓', '憂一乗', '夕凪、某、花惑い', '雨とカプチーノ', 'エイミー'], spotifyUrl: 'https://open.spotify.com/album/2jgZDVp8aoPDTAqxswhz9g' },
+        { id: 7, title: 'THE BOOK 2', artist: 'YOASOBI', releaseDate: '2021-12-01', coverUrl: '專輯圖片/the book 2.jpeg', tracklist: ['怪物 (Kaibutsu)', '優しい彗星 (Yasashii Suisei)', 'もう少しだけ (Mou Sukoshi Dake)', 'もしも命が描けたら (Moshimo Inochi ga Egaketara)', '三原色 (Sangenshoku)'], spotifyUrl: 'https://open.spotify.com/album/2Ltmu8tslylv8YlBkyrcgY' },
+        { id: 8, title: 'CANDLE', artist: 'マルシィ', releaseDate: '2022-04-27', coverUrl: '專輯圖片/candle.jpeg', tracklist: ['凪', 'アリカ', 'ミックス', 'ラブソング', 'エール'], spotifyUrl: 'https://open.spotify.com/album/2QKtmakVNgVWejUQRjZm1S' },
+        { id: 9, title: 'Rejoice', artist: 'Official髭男dism', releaseDate: '2024-07-24', coverUrl: '專輯圖片/Rejoice.jpeg', tracklist: ['Rejoice'], spotifyUrl: 'https://open.spotify.com/album/2qDQbhXJfpt10h4QR84jS6' },
+        { id: 10, title: '盗作', artist: 'ヨルシカ', releaseDate: '2020-07-29', coverUrl: '專輯圖片/盗作.jpeg', tracklist: ['思想犯 (Shisouhan)', '強盗と花束 (Goutou to Hanataba)', '春泥棒 (Haru Dorobou)', '花人局 (Kajin-kyoku)'], spotifyUrl: 'https://open.spotify.com/album/6pZ0SrZCP8Bm28L6JhMtBy' },
+        { id: 11, title: 'THE BOOK 3', artist: 'YOASOBI', releaseDate: '2022-11-09', coverUrl: '專輯圖片/the book 3.jpeg', tracklist: ['勇者 (Yuusha)', 'アイドル (Idol)', 'セブンティーン (Seventeen)', '祝福 (Shukufuku)'], spotifyUrl: 'https://open.spotify.com/album/68w73FF3dYC6C3RWdcV0Yl' },
+]
+    // 2. 頁面載入時，動態生成專輯列表
+    function initializeAlbumList() {
+        const swiperWrapper = document.querySelector('.swiper-wrapper');
+        if (!swiperWrapper) return;
+
+        const slidesHTML = allAlbumsData.map(album => `
+            <div class="swiper-slide">
+                <img src="${album.coverUrl}" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/300x300/333/FFF?text=錯誤';" 
+                     data-album-id="${album.id}"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#albumDetailModal" />
+            </div>
+        `).join('');
+        
+        swiperWrapper.innerHTML = slidesHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', initializeAlbumList);
+
+
+    // 3. 初始化 Swiper
+    var swiper = new Swiper(".mySwiper", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      coverflowEffect: {
+        rotate: 50,
+        stretch: 0,
+        depth: 100,
+        modifier: 1,
+        slideShadows: true,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+      },
+       autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+    });
+
+    // Back to top button logic
+    const toTopBtn = document.getElementById("toTopBtn");
+    window.addEventListener('scroll', () => {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            toTopBtn.style.display = "block";
+        } else {
+            toTopBtn.style.display = "none";
+        }
+    });
+    toTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+
+    // 4. 監聽 Modal 顯示事件，並動態填入資料
+    const albumModal = document.getElementById('albumDetailModal');
+    albumModal.addEventListener('show.bs.modal', function (event) {
+        const triggerElement = event.relatedTarget;
+        const albumId = parseInt(triggerElement.getAttribute('data-album-id'));
+        const albumData = allAlbumsData.find(album => album.id === albumId);
+        
+        if (!albumData) return;
+
+        const modalTitle = albumModal.querySelector('#modalAlbumTitle');
+        const modalArtist = albumModal.querySelector('#modalAlbumArtist');
+        const modalDate = albumModal.querySelector('#modalAlbumDate');
+        const modalCover = albumModal.querySelector('#modalAlbumCover');
+        const modalTrackList = albumModal.querySelector('#modalTrackList');
+        const modalAlbumLink = albumModal.querySelector('#modalAlbumLink');
+
+        modalTitle.textContent = albumData.title;
+        modalArtist.textContent = albumData.artist;
+        modalDate.textContent = albumData.releaseDate;
+        modalCover.src = albumData.coverUrl;
+        
+        modalTrackList.innerHTML = albumData.tracklist.map((track, index) => `<li>${index + 1}. ${track}</li>`).join('');
+
+        if (albumData.spotifyUrl) {
+            modalAlbumLink.href = albumData.spotifyUrl;
+            modalAlbumLink.style.display = 'inline-flex';
+        } else {
+            modalAlbumLink.style.display = 'none';
+        }
+    });
+
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マルシィ - 樂團介紹</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    @keyframes bg-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      /* Changed background to fit Marcy's aesthetic */
+      background: linear-gradient(-45deg, #462523, #6e4540, #a1665e, #3a3a5e);
+      background-size: 400% 400%;
+      animation: bg-animation 18s ease infinite;
+      color: white;
+      padding-top: 70px;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .band-header {
+      /* Updated header image for Marcy */
+      background: url("/img/マルシィ.jpeg") center/cover no-repeat;
+      height: 40vh;
+            background-position: center 35%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+
+    .album-img {
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .navbar {
+        background-color: #212529 !important;
+    }
+
+    .official-links .btn {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+    
+    .official-links .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    #toTopBtn {
+        display: none; 
+        position: fixed;
+        bottom: 20px;
+        right: 30px;
+        z-index: 99;
+        border: none;
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.5);
+        color: black;
+        cursor: pointer;
+        padding: 0;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        transition: background-color 0.3s, opacity 0.3s;
+    }
+
+    #toTopBtn:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand me-4" href="/專題/改動測試.html">バンド紹介</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/專題/改動測試.html">首頁</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">樂團介紹</a>
+            <ul class="dropdown-menu">
+              <li><a href="/專題/ヨルシカ.html" class="dropdown-item">ヨルシカ</a></li>
+              <li><a href="/專題/マルシィ.html" class="dropdown-item">マルシィ</a></li>
+              <li><a href="/專題/髭男.html" class="dropdown-item">髭男</a></li>
+              <li><a href="/專題/YOASOBI.html" class="dropdown-item">YOASOBI</a></li>
+               <li><a href="/專題/RADWIMPS.HTML" class="dropdown-item">RADWIMPS</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">專輯列表</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 樂團大圖區 -->
+  <div class="band-header">
+    <h1>マルシィ (Marcy)</h1>
+  </div>
+
+  <!-- 樂團介紹 -->
+  <div class="container my-5">
+    <h2>關於樂團</h2>
+    <p class="lead">
+      マルシィ (Marcy) 是來自日本福岡的搖滾樂團，於 2018 年組成。由主唱吉田右京、吉他手 shuji，以及貝斯手 フジイタクミ 三人組成。<br><br>
+      他們的音樂以「為什麼戀愛與生活總是不能如願？」為核心，歌詞細膩地描繪了戀愛中的酸甜苦澀與失落感，搭配主唱溫暖而略帶哀愁的真摯歌聲，深深打動了年輕世代的聽眾，被譽為「最能引起共鳴的樂團」。<br><br>
+      マルシィ的歌曲旋律流暢，情感豐富，擅長用簡單的詞彙傳達複雜的心情。自從歌曲〈未来図〉在社群網路上爆紅後，他們的人氣迅速累積，成為當今日本樂壇備受矚目的新生代樂團。
+    </p>
+  </div>
+
+  <!-- 代表專輯 -->
+  <div class="container my-5">
+    <h2>代表專輯</h2>
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <a href="https://open.spotify.com/album/1lemAJOLEhD9JWaWbQnUAf" target="_blank" class="text-decoration-none">
+            <div class="card bg-dark text-white">
+            <img src="/專題/專輯圖片/memory.jpeg" class="card-img-top album-img" alt="Memory">
+            <div class="card-body">
+                <h5 class="card-title">Memory (EP) (2021) <i class="bi bi-spotify ms-2 text-success"></i></h5>
+            </div>
+            </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-4">
+        <a href="https://open.spotify.com/album/2QKtmakVNgVWejUQRjZm1S" target="_blank" class="text-decoration-none">
+            <div class="card bg-dark text-white">
+            <img src="./專輯圖片/candle.jpeg" class="card-img-top album-img" alt="Natsugasumi">
+            <div class="card-body">
+                <h5 class="card-title">CANDLD (2024)<i class="bi bi-spotify ms-2 text-success"></i></h5>
+            </div>
+            </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-4">
+        <a href="https://open.spotify.com/album/2VBfqFqecVCb5j5A4UOQ6q" target="_blank" class="text-decoration-none">
+            <div class="card bg-dark text-white">
+            <img src="./專輯圖片/tears.jpeg" class="card-img-top album-img" alt="CANDY">
+            <div class="card-body">
+                <h5 class="card-title">Tears (2025) <i class="bi bi-spotify ms-2 text-success"></i></h5>
+            </div>
+            </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube MV -->
+  <div class="container my-5">
+    <h2 class="mb-4">人氣歌曲 (未来図)</h2>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="ratio ratio-16x9">
+                <img src="/歌曲圖片/未来図.png" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></img>
+            </div>
+            <p class="text-center mt-2 small">
+              <a href="https://www.youtube.com/watch?v=uh-x-dRs_gA" target="_blank" class="text-white-50">請點此在新分頁中觀看 &rarr;</a>
+            </p>
+        </div>
+        <div class="col-lg-4 d-flex align-items-center">
+            <div class="card bg-dark text-white mt-4 mt-lg-0">
+                <div class="card-body">
+                  <h5 class="card-title">歌曲感想</h5>
+                  <p class="card-text small">
+                    〈未来図〉是 マルシィ 的成名代表作。歌曲以溫柔的吉他旋律開場，歌詞真摯地描繪了與戀人一起共度平凡日常、並想像著兩人未來的幸福藍圖。整首歌充滿了溫暖與幸福感，是許多人心中的戀愛聖曲。
+                  </p>
+                  <h6 class="mt-3">自分の感想</h6>
+                  <p class="card-text small fst-italic">
+                    這首歌對我來說，就像一杯冬日的熱可可，溫暖而療癒。每當聽到「最低な日も、君と居たいんだ (就算是最糟的日子，也想和你在一起)」這句歌詞時，總會覺得被深深地觸動，它完美地詮釋了愛情中最純粹的模樣。
+                  </p>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 官方連結 -->
+    <div class="container my-5 text-center">
+        <h2>官方連結</h2>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4 official-links">
+            <a href="https://marcy-official.com/" target="_blank" class="btn btn-outline-light">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-globe" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 4.06a.75.75 0 0 1-1.06-1.06A9.47 9.47 0 0 1 7.5 2.077V1.077zM4.09 4.185a.75.75 0 1 1 1.224-.624l.001.002.001.002.001.001a.75.75 0 0 1-1.226.622l-.001-.002-.001-.002zM10.855 4.06a.75.75 0 0 1-1.06 1.06 7.973 7.973 0 0 0-2.435-2.435.75.75 0 1 1 1.06-1.06 9.47 9.47 0 0 1 2.435 2.435zM4.185 11.91c-.382-.92-.818-1.844-1.313-2.768a.75.75 0 1 1 1.286-.748c.474.906.948 1.812 1.422 2.72.474.908.912 1.82 1.294 2.742a.75.75 0 1 1-1.224.624c-.33-.872-.682-1.73-.988-2.585zM11.91 11.815c.382.92.818 1.844 1.313 2.768a.75.75 0 1 1-1.286.748c-.474-.906-.948-1.812-1.422-2.72-.474-.908-.912-1.82-1.294-2.742a.75.75 0 1 1 1.224-.624c.33.872.682-1.73-.988-2.585zM8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"/></svg>
+                官方網站
+            </a>
+            <a href="https://open.spotify.com/artist/7oQ6zxSp4eQjvVkk9rGIDV" target="_blank" class="btn btn-outline-success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-spotify" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.669 11.538a.498.498 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686zm.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.32-5.407-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858zm.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288z"/></svg>
+                Spotify
+            </a>
+            <a href="https://www.youtube.com/@marcy_official" target="_blank" class="btn btn-outline-danger">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.188-.009 1.043-.074 1.957l-.008.104-.022.26-.01.104c-.048.519-.119 1.023-.22 1.402a2.01 2.01 0 0 1-1.415 1.42c-1.123.302-5.288.332-6.11.335h-.089c-.822-.003-4.987-.033-6.11-.335a2.01 2.01 0 0 1-1.415-1.42c-.101-.38-.172-.883-.22-1.402l-.01-.104-.022-.26-.008-.104c-.065-.914-.073-1.77-.074-1.957v-.075c.001-.188.009-1.043.074-1.957l.008-.104.022.26.01.104c.048.519.119 1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c1.123-.302 5.288.332 6.11-.335zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"/></svg>
+                YouTube
+            </a>
+        </div>
+         <div class="mt-5">
+            <a href="/專題/改動測試.html" class="btn btn-light">&larr; 返回首頁</a>
+        </div>
+    </div>
+  
+  <!-- Back to top button -->
+  <button id="toTopBtn" title="回到最上面">▲</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Back to top button logic
+    const toTopBtn = document.getElementById("toTopBtn");
+    window.addEventListener('scroll', () => {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            toTopBtn.style.display = "block";
+        } else {
+            toTopBtn.style.display = "none";
+        }
+    });
+    toTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
+
